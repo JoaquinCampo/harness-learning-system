@@ -1,0 +1,66 @@
+{
+  "name": "pi-harness-learning",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A governed learning control plane for Pi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joaquincampo/harness-learning-system.git"
+  },
+  "homepage": "https://github.com/joaquincampo/harness-learning-system#readme",
+  "bugs": {
+    "url": "https://github.com/joaquincampo/harness-learning-system/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "agent-learning",
+    "governance",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "files": [
+    "dist/",
+    "src/"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc --project tsconfig.json",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "type-check": "tsc --project tsconfig.type-tests.json --noEmit",
+    "test": "npm run build && node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+    "test:unit": "npm run build && node --test tests/unit/*.test.mjs",
+    "test:integration": "npm run build && node --test tests/integration/*.test.mjs",
+    "test:smoke": "npm run build && node tests/smoke/isolated-profile.mjs",
+    "pack:check": "npm run build && node tests/smoke/package-audit.mjs",
+    "verify": "npm run format:check && npm run lint && npm run type-check && npm run test && npm run pack:check && npm run test:smoke",
+    "verify:p1": "npm run verify"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.10",
+    "@earendil-works/pi-coding-agent": "0.80.7",
+    "@types/node": "26.0.0",
+    "typescript": "6.0.3"
+  },
+  "pi": {
+    "extensions": [
+      "./src/extension/index.ts"
+    ]
+  },
+  "dependencies": {
+    "zod": "4.4.3"
+  }
+}

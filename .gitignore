@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.ruff_cache/
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.env
+.env.*
+!.env.example
+.DS_Store
+.pi/
+.pi-subagents/
